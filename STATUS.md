@@ -1,15 +1,16 @@
 # STATUS — Flame Sysconfig Setup
 
-_Last updated: 2026-10-13_
+_Last updated: 2026-12-17_
 
 ## Where things stand
 
-**v1.1.0 is being released** (release PR 2026-10-13; the tag, the GitHub Actions `.zip` and the notarized `.dmg` follow). It adds **Keep paths as typed** (#15) and documents one shared file for a mixed macOS and Linux facility (#8). v1.0.1 ([release page](https://github.com/flamelogik/flame-sysconfig-setup/releases/tag/v1.0.1), published 2026-10-07) has two downloads: a `.dmg` signed with a Developer ID and notarized by Apple, and the `.zip` built by GitHub Actions. v1.0.0 was published 2026-09-30. v1.0.1 made the app understand pointers that use the `<OS>`, `<MAJOR>`, `<MINOR>` and `<VERSION>` tokens, after a Logik forum user reported that `<OS>` resolves to lowercase `macos` / `linux`. This is the Logik org's first community repo, [`flamelogik/flame-sysconfig-setup`](https://github.com/flamelogik/flame-sysconfig-setup). Facility profiles were the last feature added, and everything specific to the facility it was first built for has been removed. The app is marked as working with Flame 2025 to 2027.2 on macOS.
+**v1.1.0 is the current release** ([release page](https://github.com/flamelogik/flame-sysconfig-setup/releases/tag/v1.1.0), published 2026-10-13). Like v1.0.1, it has two downloads: a `.dmg` signed with a Developer ID and notarized by Apple, and the `.zip` built by GitHub Actions. It adds **Keep paths as typed** (#15) and documents one shared file for a mixed macOS and Linux facility (#8). v1.0.1 was published 2026-10-07. v1.0.0 was published 2026-09-30. v1.0.1 made the app understand pointers that use the `<OS>`, `<MAJOR>`, `<MINOR>` and `<VERSION>` tokens, after a Logik forum user reported that `<OS>` resolves to lowercase `macos` / `linux`. This is the Logik org's first community repo, [`flamelogik/flame-sysconfig-setup`](https://github.com/flamelogik/flame-sysconfig-setup). Facility profiles were the last feature added, and everything specific to the facility it was first built for has been removed. The app is marked as working with Flame 2025 to 2027.2 on macOS; 2027.2 has been tested with the release build, not just prereleases (README updated 2026-12-17).
 
-Three starter issues are open ([issues](https://github.com/flamelogik/flame-sysconfig-setup/issues)):
+Two starter issues are open ([issues](https://github.com/flamelogik/flame-sysconfig-setup/issues)):
 - #4 test on an Intel Mac
 - #5 first-time-user walkthrough
-- #7 signing and notarization (the `.dmg` is now notarized locally; doing it in GitHub Actions is still open)
+
+#7 (signing and notarization) was closed on 2026-10-07, when the notarized `.dmg` shipped with v1.0.1.
 
 #8 (a mixed macOS / Rocky Linux facility) is answered: both layouts work. Per-platform files via a token pointer shipped in v1.0.1, and a community tester confirmed one shared file across both platforms with Flame logs. The README documents both. One finding became #15: the folder picker reports a folder's real location, so a Mac couldn't be made to write Linux-style paths. That's addressed by "Keep paths as typed" in v1.1.0. #6 (README screenshots) was closed by PR #10, which added four screenshots to the README.
 
@@ -62,8 +63,7 @@ Build locally with `./build.sh` → `build/Flame Sysconfig Setup.app` (universal
 2. **Respond to the starter issues** as testers report back, and update the README's compatibility table when a new combination is tested (e.g. Intel, #4).
 3. **Test as a new user.** On a Mac with no saved preferences: the profile row should say "Not set up", **Set Up…** should open the editor with the suggested layout, and export → import on a second Mac should work. Issue #5 asks the community for the same.
 4. Check the Check Flame Log window by eye. It was verified through its data; the Profile and Review windows have now been seen on screen (README screenshots).
-5. **Notarization in GitHub Actions** (#7) is still open. From v1.0.1 a maintainer signs and notarizes a `.dmg` locally (`package_dmg.sh`) and attaches it to the release. Doing it in Actions would need the certificate stored as repo secrets, which is the owner's decision.
-6. For the next release, follow **Releasing** in `CLAUDE.md`.
+5. For the next release, follow **Releasing** in `CLAUDE.md`. Notarizing in GitHub Actions isn't planned: it would need the certificate stored as repo secrets, which is the owners' decision, so the `.dmg` stays a local step.
 
 ## Decisions locked in
 
