@@ -26,7 +26,7 @@ Only list combinations that have actually been tested.
 
 | Flame version | macOS | Rocky Linux | Notes |
 |---|---|---|---|
-| 2027.2 | ✅ | ❌ | Tested with 2027.2 prerelease builds on macOS 26 (Apple silicon) |
+| 2027.2 | ✅ | ❌ | Tested with the 2027.2 release on macOS 26 (Apple silicon) |
 | 2027.1 | ✅ | ❌ | |
 | 2027 | ✅ | ❌ | |
 | 2026 | ✅ | ❌ | Settings added after the chosen version are left out automatically |
